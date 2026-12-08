@@ -44,4 +44,5 @@ Setelah proses *restore* selesai, database baru akan muncul pada daftar database
 ---
 
 ### 4. Troubleshooting Singkat
-* **Port `10019` tidak dapat dibuka:** Per
+* **Port `10019` tidak dapat dibuka:** Periksa status *container* Docker (`docker ps`), pastikan tidak ada aplikasi lain yang memakai port `10019`, dan cek konfigurasi *port mapping* Docker.
+* **Gagal saat *Restore Database*:** Pastikan *Master Password* sudah benar, nama database baru belum dipakai sebelumnya, serta ruang penyimpanan dan izin folder data di Docker mencukupi.
