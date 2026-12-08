@@ -1,59 +1,47 @@
 # Project-Management-H_Kelompok15
 
-Cara Menjalankan & Restore Database Demo (Untuk Dosen / Penguji)
+## Cara Menjalankan & Restore Database Demo (Untuk Dosen / Penguji)
 
-Panduan ini disusun agar dosen atau penguji dapat menjalankan layanan Odoo di lingkungan Docker masing-masing dan me-restore file backup database demo pada port 10019 (http://localhost:10019).
+Panduan ini disiapkan agar dosen atau penguji dapat menjalankan lingkungan Odoo pada port **10019** dan memulihkan (*restore*) data demo beserta *filestore*-nya menggunakan Docker yang sudah tersedia.
 
-Prasyarat
+### Prasyarat
+* **Docker & Docker Compose** sudah terpasang dan aktif di perangkat penguji.
+* File repositori / berkas pendukung dari GitHub (`odoo.conf`, `filestore.zip`, dan/atau file *backup* `.zip` database jika tersedia) sudah diunduh ke komputer penguji.
 
-Docker & Docker Compose sudah terpasang dan berjalan di perangkat/server penguji.
+---
 
-File repositori ini sudah di-clone atau diunduh (Download ZIP) ke direktori kerja lokal, termasuk file backup database berformat .zip (serta odoo.conf dan filestore.zip jika diperlukan).
+### 1. Menjalankan Layanan Odoo di Port `10019`
+1. Pastikan layanan **PostgreSQL** dan **Odoo** pada Docker milik penguji sudah berjalan dan terhubung ke port **`10019`** (misalnya pemetaan port `10019:8069`).
+2. Jika menggunakan berkas konfigurasi `odoo.conf` dari repositori, sesuaikan direktori data (*data_dir* / *addons_path*) agar sesuai dengan struktur *container* atau *volume* Docker yang digunakan.
+3. Buka *browser* dan pastikan halaman awal Odoo dapat diakses melalui:
+   * `http://localhost:10019`
 
-Port 10019 di perangkat/server penguji tidak sedang dipakai aplikasi lain (atau disesuaikan pada pemetaan port container Odoo, misalnya 10019:8069).
+---
 
-Langkah 1: Menjalankan Layanan Odoo di Port 10019
+### 2. Restore Database Demo (.zip)
+Gunakan langkah berikut apabila tersedia file *backup* `.zip` bawaan Odoo (yang berisi struktur database PostgreSQL sekaligus *filestore*):
 
-Pastikan layanan Odoo dan PostgreSQL di Docker milik penguji sudah aktif dan terhubung ke port 10019:
+1. Buka halaman **Database Manager** di *browser*:
+   `http://localhost:10019/web/database/manager`
+2. Klik tombol **Restore Database**.
+3. Pilih file *backup* `.zip` yang telah diunduh dari repositori.
+4. Masukkan **Master Password** Odoo sesuai pengaturan pada instance Odoo penguji.
+5. Ketik **nama database baru** untuk demo (contoh: `viewticket_demo`) agar tidak bentrok dengan database lain yang sudah ada.
+6. Klik **Continue / Restore** dan tunggu hingga proses selesai.
 
-Jika menggunakan konfigurasi/skrip Docker milik penguji, pastikan port Odoo diarahkan ke 10019 sehingga dapat diakses melalui:
-http://localhost:10019
+*(Catatan: jika repositori hanya memuat `filestore.zip` terpisah tanpa dump/backup database utuh, salin/ekstrak `filestore.zip` ke direktori filestore database terkait sesuai konfigurasi data Odoo di Docker).*
 
-Tunggu beberapa saat hingga layanan Odoo selesai melakukan booting dan siap menerima koneksi HTTP.
+---
 
-(Catatan: Jika menggunakan odoo.conf dari repositori ini, sesuaikan jalur direktori seperti data_dir atau addons_path agar sesuai dengan struktur folder di dalam container Docker penguji).
+### 3. Mengakses Halaman Demo & Login
+Setelah proses *restore* selesai, database baru akan muncul pada daftar database Odoo:
 
-Langkah 2: Restore Database Demo di Database Manager
+* **Tampilan Website / Frontend:** `http://localhost:10019/`
+* **Halaman Login Backend / Admin:** `http://localhost:10019/web/login`
+  * **Email / Username:** `[isi_email_atau_username_demo]`
+  * **Password:** `[isi_password_demo]`
 
-Buka browser lalu akses halaman Database Manager pada port 10019:
-http://localhost:10019/web/database/manager
+---
 
-Klik tombol Restore Database.
-
-Klik Choose File / Select File dan pilih file backup .zip database demo dari repositori ini.
-
-Masukkan Master Password Odoo milik penguji.
-
-Ketik Database Name baru (misalnya demo_viewticket_10019) agar tidak menimpa database lain yang sudah ada.
-
-Centang opsi This database was moved / copied jika diminta oleh Odoo, lalu klik Continue / Restore.
-
-Tunggu hingga proses restore selesai tanpa pesan error dan nama database baru tampil di daftar database.
-
-Langkah 3: Membuka & Memeriksa Aplikasi / Website Demo
-
-Akses Halaman Utama / Website:
-http://localhost:10019
-
-Akses Halaman Login Odoo:
-http://localhost:10019/web/login
-
-Login / Email: [isi_akun_login_demo]
-
-Password: [isi_password_demo]
-
-Catatan Tambahan
-
-Apabila hanya terdapat filestore.zip terpisah tanpa file backup .zip gabungan, ekstrak filestore.zip ke folder filestore database terkait di lingkungan Odoo penguji lalu sesuaikan hak akses foldernya.
-
-Jika proses restore melalui browser terkendala batas ukuran unggahan atau timeout, file .zip dapat diekstrak untuk me-restore dump SQL ke PostgreSQL dan menempatkan folder filestore secara langsung sesuai konfigurasi 
+### 4. Troubleshooting Singkat
+* **Port `10019` tidak dapat dibuka:** Per
