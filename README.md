@@ -1,9 +1,9 @@
 # Project-Management-H_Kelompok15 (ViewTicket)
 
 ## Anggota Kelompok
-Ahya Shofarudin Almufid (250605110025)
-Syahrial Azrul Yuska (250605110024)
-Mochamad Ustadi Wahyu Saputra  (250605110197)
+1. Ahya Shofarudin Almufid (250605110025)
+2. Syahrial Azrul Yuska (250605110024)
+3. Mochamad Ustadi Wahyu Saputra  (250605110197)
 
 ## Cara Menjalankan & Restore Database Demo (Untuk Dosen / Penguji)
 
