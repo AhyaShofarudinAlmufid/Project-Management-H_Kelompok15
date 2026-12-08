@@ -1,5 +1,10 @@
 # Project-Management-H_Kelompok15 (ViewTicket)
 
+## Anggota Kelompok
+Ahya Shofarudin Almufid (250605110025)
+Syahrial Azrul Yuska (250605110024)
+Mochamad Ustadi Wahyu Saputra  (250605110197)
+
 ## Cara Menjalankan & Restore Database Demo (Untuk Dosen / Penguji)
 
 Panduan ini disiapkan agar dosen atau penguji dapat menjalankan lingkungan Odoo pada port **10019** dan memulihkan (*restore*) data demo beserta *filestore*-nya menggunakan Docker yang sudah tersedia.
